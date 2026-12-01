@@ -25,7 +25,7 @@ layout: layouts/base.njk
       <div class='field'><label for='message'>{{ ui.form.message }}</label><textarea id='message' name='message' maxlength='6000' aria-describedby='message-help' required></textarea><p class='helper' id='message-help'>{{ ui.form.helper }}</p></div>
       <p class='privacy-copy'>{{ ui.form.privacy }} <a href='{{ routes.privacy }}'>{{ ui.nav.privacy }}</a>.</p>
       {% if site.config.contactFormEnabled %}
-      <div class='contact-honeypot' aria-hidden='true' data-honeypot><label for='website'>{{ ui.form.website }}</label><input id='website' name='website' tabindex='-1' autocomplete='off'></div>
+      <div class='contact-honeypot' hidden aria-hidden='true' data-honeypot><label for='website'>{{ ui.form.website }}</label><input id='website' name='website' tabindex='-1' autocomplete='off'></div>
       <div data-turnstile></div>
       {% endif %}
       <button class='button primary' type='submit' disabled>{{ ui.form.submit }}</button>
@@ -33,7 +33,7 @@ layout: layouts/base.njk
     </form>
     {% if site.config.contactFormEnabled %}
     <noscript><p>{{ ui.form.noScript }}</p></noscript>
-    <script defer src='/assets/contact.js'></script>
+    <script defer src='{{ "/assets/contact.js" | assetUrl }}'></script>
     {% endif %}
     {% endif %}
     {% if site.config.contactEmail %}

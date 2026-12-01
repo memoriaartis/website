@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteDir = process.env.SITE_DIR
@@ -111,6 +112,14 @@ for (const [id, permalink] of Object.entries(routes)) {
   assert(!html.includes("Consigne de r"), `Internal update instructions exposed: ${file}`);
   assert(!html.includes("Hello Gr"), `Old content remains: ${file}`);
 
+  for (const asset of html.matchAll(/(?:href|src)='([^']+\.(?:css|js)(?:\?[^']*)?)'/g)) {
+    const url = new URL(decodeEntities(asset[1]), `https://preview.invalid${permalink}`);
+    if (url.origin !== "https://preview.invalid") continue;
+    const assetFile = path.join(siteDir, url.pathname.replace(/^\//, ""));
+    const expectedVersion = createHash("sha256").update(fs.readFileSync(assetFile)).digest("hex").slice(0, 12);
+    assert(url.searchParams.get("v") === expectedVersion, `Unversioned or stale CSS/JS asset: ${asset[1]}`);
+  }
+
   for (const match of html.matchAll(/(?:href|src)='([^']+)'/g)) {
     const url = decodeEntities(match[1]);
     if (url.startsWith("#")) {
@@ -181,6 +190,7 @@ if (contactEndpoint || !config.contactEmail) {
     assert(!contact.includes("onsubmit='return false'"), "Configured form is still blocked.");
     assert(!contact.includes("id='contact-notice'"), "Preview notice exposed on configured form.");
     assert(contact.includes("name='website'"), "Honeypot missing.");
+    assert(/<div[^>]*\bhidden\b[^>]*\bdata-honeypot\b/.test(contact), "Honeypot must stay hidden without CSS.");
   }
 } else {
   assert(!contact.includes("<form"), "Email-only mode must not show an unavailable form.");

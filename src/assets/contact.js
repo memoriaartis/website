@@ -51,6 +51,7 @@
       });
       const result = await response.json();
       if (!response.ok || result.ok !== true || result.code !== 'sent') {
+        console.warn('Memoria Artis contact:', response.status, result.code);
         status.textContent = response.status === 429 ? form.dataset.rateLimit
           : result.code === 'verification' ? form.dataset.verificationError : form.dataset.failure;
         return;
@@ -60,7 +61,10 @@
       for (const error of form.querySelectorAll('.error')) error.textContent = '';
       status.textContent = form.dataset.success;
       status.focus();
-    } catch { status.textContent = form.dataset.failure; }
+    } catch {
+      console.warn('Memoria Artis contact: request could not be completed');
+      status.textContent = form.dataset.failure;
+    }
     finally {
       busy = false;
       button.textContent = idleLabel;

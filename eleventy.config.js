@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 import markdownIt from "markdown-it";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
@@ -112,6 +113,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("site.config.json");
 
   eleventyConfig.addFilter("md", (value) => (value ? md.render(String(value)) : ""));
+  eleventyConfig.addFilter("assetUrl", (assetPath) => {
+    if (!/^\/assets\/[a-zA-Z0-9/_.-]+\.(css|js)$/.test(assetPath) || assetPath.includes("..")) {
+      throw new Error(`Invalid versioned asset: ${assetPath}`);
+    }
+    const content = fs.readFileSync(path.join(rootDir, "src", assetPath.slice(1)));
+    const version = createHash("sha256").update(content).digest("hex").slice(0, 12);
+    return `${assetPath}?v=${version}`;
+  });
 
   eleventyConfig.addFilter("hasPhoto", function (id) {
     return photoVisible(id, this.ctx.images, this.ctx.site);
