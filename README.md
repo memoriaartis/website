@@ -38,6 +38,12 @@ Headings and the wordmark use Newsreader Regular. Body text and navigation use M
 
 The homepage pairs text with an unobscured workshop photograph. Factual annotations and leader lines appear on the photographs and remain anchored to the same image details as the crop changes with screen size. Credits appear beneath the images; crop positions are controlled by the image records below.
 
+## Logo and icons
+
+The supplied transparent Memoria Artis logo is centred and resized to `src/assets/brand/logo.png` (256 × 256), preserving the artwork. It accompanies the name in the header and footer. The homepage header displays it in white over the photograph through CSS; light backgrounds use the original black mark. Its empty alt text avoids repeating the adjacent association name.
+
+All pages, including the entry redirect, share `src/_includes/favicons.njk`: a 16/32/48 px ICO at `/favicon.ico`, PNG icons at 32 and 192 px, and a 180 px Apple touch icon. These icons use a white background for visibility in light and dark browser chrome. Keep their links relative through the existing Eleventy URL transform so project hosting under `/website/` works too.
+
 ## Replace image areas
 
 The seven photo slots have a defined editorial role and proportions. In a working preview, they show a short brief on a stone surface. In a production build, missing images disappear and the layout becomes a clean text composition, with no empty frames or provisional captions. The planning descriptions never become alt text or captions. See `PHOTOGRAPHIES.md` for the complete list.

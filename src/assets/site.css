@@ -68,7 +68,8 @@ p:last-child { margin-bottom: 0; }
 .skip:focus { transform: none; }
 .site-header { border-bottom: 1px solid var(--line); }
 .header-inner { min-height: 104px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
-.wordmark { font-size: 31px; letter-spacing: -.025em; text-decoration: none; white-space: nowrap; }
+.wordmark { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; flex-shrink: 0; font-size: 31px; line-height: 1; letter-spacing: -.025em; text-decoration: none; white-space: nowrap; }
+.brand-logo { display: block; width: 48px; height: 48px; flex: none; }
 .navigation { display: flex; align-items: center; gap: 35px; }
 .navigation a { font-size: 15px; text-decoration: none; padding-block: 12px; }
 .navigation a[aria-current=page] { text-decoration: underline; text-underline-offset: 8px; }
@@ -204,7 +205,12 @@ button:disabled { cursor: not-allowed; opacity: .65; }
   .wrap { width: calc(100% - 40px); }
   .header-inner { min-height: 82px; flex-wrap: wrap; gap: 0; }
   .wordmark { font-size: 27px; }
-  .js .menu-button { display: block; background: transparent; color: var(--ink); border: 1px solid var(--line); font-size: 14px; min-height: 44px; padding: 8px 14px; }
+  .js .menu-button { display: block; position: relative; width: 44px; height: 44px; flex: none; background: transparent; color: var(--ink); border: 1px solid var(--line); font-size: 0; padding: 0; }
+  .js .menu-button::before, .js .menu-button::after { content: ''; position: absolute; left: 12px; right: 12px; top: 21px; height: 1px; background: currentColor; }
+  .js .menu-button::before { transform: translateY(-5px); box-shadow: 0 5px currentColor; }
+  .js .menu-button::after { transform: translateY(5px); }
+  .js .menu-button[aria-expanded=true]::before { transform: rotate(45deg); box-shadow: none; }
+  .js .menu-button[aria-expanded=true]::after { transform: rotate(-45deg); }
   .navigation { display: flex; width: 100%; align-items: stretch; flex-direction: column; gap: 0; padding-block: 8px 22px; }
   .navigation .mobile-home { display: block; }
   .navigation a, .navigation .contact-link { font-size: 17px; padding: 13px 0; border: 0; border-top: 1px solid var(--line); }
@@ -325,7 +331,8 @@ h3 { line-height: 1.25; }
   body { font-size: 16px; }
   .home-main { width: calc(100% - 40px); }
   .header-inner { min-height: 74px; }
-  .wordmark { font-size: 31px; }
+  .wordmark { font-size: clamp(1.5rem, 7.5vw, 1.9375rem); gap: 10px; }
+  .brand-logo { width: 40px; height: 40px; }
   .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 20px 28px; }
   .hero h1 { font-size: clamp(47px, 11vw, 66px); max-width: 15ch; margin-bottom: 22px; }
   .hero .intro { font-size: 17px; }
@@ -396,6 +403,7 @@ h3 { line-height: 1.25; }
 .header-overlay { position: relative; z-index: 4; color: var(--paper); background: var(--accent-hover); }
 .js .header-overlay { position: absolute; inset: 0 0 auto; background: transparent; }
 .header-overlay a:hover { color: var(--accent-soft); }
+.header-overlay .brand-logo { filter: brightness(0) invert(1); }
 .hero.hero-cover {
   position: relative;
   isolation: isolate;

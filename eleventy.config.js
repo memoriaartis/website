@@ -108,6 +108,7 @@ export default function (eleventyConfig) {
   eleventyConfig.setLibrary("md", md);
   eleventyConfig.setServerOptions({ host: "0.0.0.0" });
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
   eleventyConfig.addWatchTarget("site.config.json");
 
   eleventyConfig.addFilter("md", (value) => (value ? md.render(String(value)) : ""));
