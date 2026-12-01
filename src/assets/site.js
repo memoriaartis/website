@@ -1,5 +1,19 @@
 document.documentElement.classList.add('js');
 
+// Keep direct contact available without exposing a plain address before a click.
+for (const button of document.querySelectorAll('[data-email-reveal]')) {
+  button.addEventListener('click', () => {
+    const email = new TextDecoder().decode(Uint8Array.from(atob(button.dataset.emailReveal), character => character.charCodeAt(0)));
+    const link = document.createElement('a');
+    link.className = 'button';
+    link.href = `mailto:${email}`;
+    link.textContent = email;
+    button.replaceWith(link);
+    link.focus();
+  }, { once: true });
+  button.hidden = false;
+}
+
 // Reproject image-anchored annotations whenever object-fit: cover changes crop.
 function initPhotoAnnotations() {
   for (const svg of document.querySelectorAll('[data-photo-annotation]')) {

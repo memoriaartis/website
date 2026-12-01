@@ -6,7 +6,7 @@ title: "Confidentialité | Memoria Artis"
 description: "Utilisation des données du site et du formulaire de contact : hébergement, messagerie, protection contre les envois automatisés et vos droits."
 ---
 
-L’association Memoria Artis utilise les données décrites ci-dessous pour faire fonctionner ce site, traiter vos demandes et vous répondre. Pour toute question sur vos données, vous pouvez nous écrire à [{{ site.config.contactEmail }}](mailto:{{ site.config.contactEmail }}).
+L’association Memoria Artis utilise les données décrites ci-dessous pour faire fonctionner ce site, traiter vos demandes et vous répondre. Pour toute question sur vos données, vous pouvez [nous écrire par e-mail](#adresse-email).
 
 Dernière mise à jour : 1er décembre 2026.
 
@@ -50,4 +50,4 @@ GitHub{% if site.config.contactFormEnabled %} et Cloudflare exploitent{% else %}
 
 ## Vos droits et vos demandes
 
-Vous pouvez nous demander l’accès aux données qui vous concernent, leur rectification ou leur suppression dans les conditions prévues par la loi. Adressez votre demande à [{{ site.config.contactEmail }}](mailto:{{ site.config.contactEmail }}) en précisant les échanges concernés. Nous pouvons vous demander les informations nécessaires pour vérifier votre identité avant de vous communiquer des données.
+Vous pouvez nous demander l’accès aux données qui vous concernent, leur rectification ou leur suppression dans les conditions prévues par la loi. Adressez votre demande [par e-mail](#adresse-email) en précisant les échanges concernés. Nous pouvons vous demander les informations nécessaires pour vérifier votre identité avant de vous communiquer des données.

@@ -113,6 +113,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("site.config.json");
 
   eleventyConfig.addFilter("md", (value) => (value ? md.render(String(value)) : ""));
+  eleventyConfig.addFilter("emailToken", (value) => Buffer.from(String(value), "utf8").toString("base64"));
   eleventyConfig.addFilter("assetUrl", (assetPath) => {
     if (!/^\/assets\/[a-zA-Z0-9/_.-]+\.(css|js)$/.test(assetPath) || assetPath.includes("..")) {
       throw new Error(`Invalid versioned asset: ${assetPath}`);

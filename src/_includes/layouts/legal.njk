@@ -13,7 +13,7 @@ layout: layouts/base.njk
   <p>{{ site.config.hostingName }}<br>{{ site.config.hostingContact }}</p>
   {% endif %}
   {{ content | safe }}
-  {% if site.config.contactEmail and nav != "privacy" %}
-  <p><a href='mailto:{{ site.config.contactEmail }}'>{{ site.config.contactEmail }}</a></p>
+  {% if site.config.contactEmail %}
+  {% include 'email-contact.njk' %}
   {% endif %}
 </div>

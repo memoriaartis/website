@@ -37,10 +37,7 @@ layout: layouts/base.njk
     {% endif %}
     {% endif %}
     {% if site.config.contactEmail %}
-    <div class='direct-email'>
-      <p>{{ ui.directEmail }}</p>
-      <a class='button primary' href='mailto:{{ site.config.contactEmail }}'>{{ site.config.contactEmail }}</a>
-    </div>
+    {% include 'email-contact.njk' %}
     {% endif %}
   </div>
 </div>

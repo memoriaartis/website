@@ -1,0 +1,5 @@
+<div class='direct-email' id='adresse-email' tabindex='-1'>
+  <p>{{ ui.directEmail }}</p>
+  <button class='button email-reveal' type='button' hidden data-email-reveal='{{ site.config.contactEmail | emailToken }}'>{{ ui.revealEmail }}</button>
+  <noscript><span>{{ site.config.contactEmail | replace("@", ui.emailAt) | replace(".", ui.emailDot) }}</span></noscript>
+</div>

@@ -120,7 +120,7 @@ for (const [id, permalink] of Object.entries(routes)) {
     assert(url.searchParams.get("v") === expectedVersion, `Unversioned or stale CSS/JS asset: ${asset[1]}`);
   }
 
-  for (const match of html.matchAll(/(?:href|src)='([^']+)'/g)) {
+  for (const match of html.matchAll(/(?:href|src)=['"]([^'"]+)['"]/g)) {
     const url = decodeEntities(match[1]);
     if (url.startsWith("#")) {
       assert(html.includes(`id='${url.slice(1)}'`), `Missing anchor: ${url}`);
@@ -174,7 +174,14 @@ assert(
 
 const contact = fs.readFileSync(path.join(siteDir, "fr/contact/index.html"), "utf8");
 if (config.contactEmail) {
-  assert(contact.includes(`href='mailto:${config.contactEmail}'`), "Approved contact email must be visible and linked.");
+  assert(!allPages.includes(config.contactEmail), "Plain contact email must not appear in initial page HTML.");
+  const encodedEmail = Buffer.from(config.contactEmail, "utf8").toString("base64");
+  for (const page of ["contact", "mentions-legales", "confidentialite"]) {
+    const html = fs.readFileSync(path.join(siteDir, `fr/${page}/index.html`), "utf8");
+    assert(html.includes(`data-email-reveal='${encodedEmail}'`), `Email reveal control missing on ${page}.`);
+    assert(/<button[^>]*\bhidden\b[^>]*\bdata-email-reveal=/.test(html), `Email reveal control must wait for JavaScript on ${page}.`);
+    assert(html.includes("<noscript><span>") && html.includes("[arobase]"), `No-JavaScript email fallback missing on ${page}.`);
+  }
 }
 if (contactEndpoint || !config.contactEmail) {
   assert(contact.includes("type='submit' disabled"), "Form must stay disabled until verification is ready.");

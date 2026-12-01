@@ -11,7 +11,10 @@
     "footerDescription":  "Association suisse pour la préservation des savoir-faire artisanaux, avec une démarche ouverte à l’industrie.",
     "preview":  "Version de travail : le contact n’est pas encore configuré. Aucun message ne peut être envoyé depuis cette prévisualisation.",
     "legalPreview":  "Version de travail : les informations de publication doivent être confirmées avant la mise en ligne.",
-    "directEmail":  "Écrivez-nous à cette adresse :",
+    "directEmail":  "Vous préférez nous écrire par e-mail ?",
+    "revealEmail":  "Afficher l’adresse e-mail",
+    "emailAt":  " [arobase] ",
+    "emailDot":  " [point] ",
     "nav":  {
                 "home":  "Accueil",
                 "project":  "L’association",
