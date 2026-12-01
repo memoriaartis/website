@@ -10,6 +10,20 @@ const siteDir = process.env.SITE_DIR
 const routes = JSON.parse(fs.readFileSync(path.join(rootDir, "src/_data/routes.json"), "utf8"));
 const images = JSON.parse(fs.readFileSync(path.join(rootDir, "src/_data/images.json"), "utf8"));
 const example = JSON.parse(fs.readFileSync(path.join(rootDir, "src/_data/example.json"), "utf8"));
+const config = JSON.parse(fs.readFileSync(path.join(rootDir, "site.config.json"), "utf8"));
+const contactEndpoint = process.env.CONTACT_ENDPOINT ?? config.contactEndpoint;
+
+// GitHub Pages must contain only public website files, never the mail handler.
+for (const entry of fs.readdirSync(siteDir, { recursive: true })) {
+  const relative = String(entry).replaceAll("\\", "/");
+  assert(!/(^|\/)(workers|node_modules|\.wrangler)(\/|$)|(^|\/)\.dev\.vars|(^|\/)site\.config\.json$/.test(relative),
+    `Private backend/configuration found in published output: ${relative}`);
+  const assetPath = path.join(siteDir, entry);
+  if (/\.(html|js|json|txt|map)$/.test(relative) && fs.statSync(assetPath).isFile()) {
+    const assetText = fs.readFileSync(assetPath, "utf8");
+    assert(!/SMTP_PASSWORD|TURNSTILE_SECRET_KEY/.test(assetText), `Backend secret configuration exposed: ${relative}`);
+  }
+}
 
 const expectedCopy = {
   home: [
@@ -150,12 +164,28 @@ assert(
 );
 
 const contact = fs.readFileSync(path.join(siteDir, "fr/contact/index.html"), "utf8");
-assert(contact.includes("type='submit' disabled"), "Unconfigured contact must not accept submission.");
-for (const subject of ["savoir-faire", "partenariat", "soutien", "autre"]) {
-  assert(contact.includes(`value='${subject}'`), `Missing subject: ${subject}`);
+if (config.contactEmail) {
+  assert(contact.includes(`href='mailto:${config.contactEmail}'`), "Approved contact email must be visible and linked.");
 }
-for (const field of ["name", "email", "organisation", "subject", "message"]) {
-  assert(contact.includes(`for='${field}'`), `Missing label: ${field}`);
+if (contactEndpoint || !config.contactEmail) {
+  assert(contact.includes("type='submit' disabled"), "Form must stay disabled until verification is ready.");
+  for (const subject of ["savoir-faire", "partenariat", "soutien", "autre"]) {
+    assert(contact.includes(`value='${subject}'`), `Missing subject: ${subject}`);
+  }
+  for (const field of ["name", "email", "organisation", "subject", "message"]) {
+    assert(contact.includes(`for='${field}'`), `Missing label: ${field}`);
+  }
+  if (contactEndpoint) {
+    assert(contact.includes(`action='${contactEndpoint}'`), "Configured endpoint missing.");
+    assert(contact.includes("data-contact-form"), "Delivery handler missing.");
+    assert(!contact.includes("onsubmit='return false'"), "Configured form is still blocked.");
+    assert(!contact.includes("id='contact-notice'"), "Preview notice exposed on configured form.");
+    assert(contact.includes("name='website'"), "Honeypot missing.");
+  }
+} else {
+  assert(!contact.includes("<form"), "Email-only mode must not show an unavailable form.");
+  assert(!contact.includes("/assets/contact.js"), "Email-only mode must not load form delivery or Turnstile.");
+  assert(!contact.includes("id='contact-notice'"), "Email-only mode must not show an unconfigured contact notice.");
 }
 
 const entry = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");

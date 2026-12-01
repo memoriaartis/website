@@ -7,7 +7,8 @@
     "build": "eleventy",
     "build:production": "SITE_PRODUCTION=1 eleventy",
     "build:layout-preview": "OMIT_MISSING_IMAGES=1 eleventy --output=.preview/final-layout",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "test:contact": "node --test scripts/contact-client.test.mjs workers/contact/test/*.test.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",

@@ -12,24 +12,35 @@ layout: layouts/base.njk
     <article><h2>{{ entry.title }}</h2>{{ entry.text | md | safe }}</article>
     {% endfor %}
   </div>
-  {% if site.config.contactEmail %}
   <div>
-    <p>{{ ui.directEmail }}</p>
-    <a class='button primary' href='mailto:{{ site.config.contactEmail }}'>{{ site.config.contactEmail }}</a>
-  </div>
-  {% else %}
-  <div>
+    {% if not site.config.contactEmail or site.config.contactFormEnabled %}
+    {% if not site.config.contactFormEnabled %}
     <p class='notice' id='contact-notice'>{{ ui.preview }}</p>
-    <form aria-describedby='contact-notice' onsubmit='return false' data-required='{{ ui.form.required }}' data-email-error='{{ ui.form.invalidEmail }}' data-subject-error='{{ ui.form.invalidSubject }}' data-length-error='{{ ui.form.tooLong }}'>
+    {% endif %}
+    <form {% if site.config.contactFormEnabled %}action='{{ site.config.contactEndpoint }}' method='post' data-contact-form data-sitekey='{{ site.config.turnstileSiteKey }}' data-sending='{{ ui.form.sending }}' data-success='{{ ui.form.success }}' data-failure='{{ ui.form.failure }}' data-rate-limit='{{ ui.form.rateLimit }}' data-verification-error='{{ ui.form.verificationError }}'{% else %}aria-describedby='contact-notice' onsubmit='return false'{% endif %} data-required='{{ ui.form.required }}' data-email-error='{{ ui.form.invalidEmail }}' data-subject-error='{{ ui.form.invalidSubject }}' data-length-error='{{ ui.form.tooLong }}'>
       <div class='field'><label for='name'>{{ ui.form.name }}</label><input id='name' name='name' autocomplete='name' maxlength='120' required></div>
       <div class='field'><label for='email'>{{ ui.form.email }}</label><input id='email' name='email' type='email' autocomplete='email' maxlength='254' required></div>
       <div class='field'><label for='organisation'>{{ ui.form.organisation }} <small>({{ ui.form.optional }})</small></label><input id='organisation' name='organisation' autocomplete='organization' maxlength='180'></div>
       <div class='field'><label for='subject'>{{ ui.form.subject }}</label><select id='subject' name='subject' required><option value=''>{{ ui.form.subjectPlaceholder }}</option>{% for value, label in ui.form.subjects %}<option value='{{ value }}'>{{ label }}</option>{% endfor %}</select></div>
       <div class='field'><label for='message'>{{ ui.form.message }}</label><textarea id='message' name='message' maxlength='6000' aria-describedby='message-help' required></textarea><p class='helper' id='message-help'>{{ ui.form.helper }}</p></div>
       <p class='privacy-copy'>{{ ui.form.privacy }} <a href='{{ routes.privacy }}'>{{ ui.nav.privacy }}</a>.</p>
+      {% if site.config.contactFormEnabled %}
+      <div class='contact-honeypot' aria-hidden='true' data-honeypot><label for='website'>{{ ui.form.website }}</label><input id='website' name='website' tabindex='-1' autocomplete='off'></div>
+      <div data-turnstile></div>
+      {% endif %}
       <button class='button primary' type='submit' disabled>{{ ui.form.submit }}</button>
-      <p role='status' aria-live='polite'></p>
+      <p class='contact-status' role='status' aria-live='polite' tabindex='-1'></p>
     </form>
+    {% if site.config.contactFormEnabled %}
+    <noscript><p>{{ ui.form.noScript }}</p></noscript>
+    <script defer src='/assets/contact.js'></script>
+    {% endif %}
+    {% endif %}
+    {% if site.config.contactEmail %}
+    <div class='direct-email'>
+      <p>{{ ui.directEmail }}</p>
+      <a class='button primary' href='mailto:{{ site.config.contactEmail }}'>{{ site.config.contactEmail }}</a>
+    </div>
+    {% endif %}
   </div>
-  {% endif %}
 </div>

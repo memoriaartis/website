@@ -77,6 +77,7 @@ if (subject && ['savoir-faire', 'partenariat', 'soutien'].includes(requested)) s
 const form = document.querySelector('form');
 if (form) {
   for (const field of form.querySelectorAll('input, select, textarea')) {
+    if (field.closest('[data-honeypot]')) continue;
     const error = document.createElement('p');
     error.id = `${field.id}-error`;
     error.className = 'error';
@@ -98,5 +99,4 @@ if (form) {
     });
   }
 }
-// This preview has no delivery endpoint. The form stays disabled until a
-// server-side integration exists; a confirmed email enables the email-only build.
+// Delivery and Turnstile are loaded only when a form endpoint is configured.

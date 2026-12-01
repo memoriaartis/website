@@ -36,6 +36,9 @@ jobs:
       - name: Check generated pages
         run: npm run check
 
+      - name: Test contact validation and delivery states
+        run: npm run test:contact
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

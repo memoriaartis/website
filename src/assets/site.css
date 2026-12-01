@@ -166,6 +166,9 @@ p:last-child { margin-bottom: 0; }
 .hero.without-image .intro { max-width: 62ch; }
 .photo-story.without-image .story-copy, .method-layout.without-image .steps { max-width: 790px; margin-inline: auto; }
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--layout-gap); padding-bottom: 48px; }
+.contact-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.contact-status:not(:empty) { margin-top: 24px; }
+form ~ .direct-email { margin-top: 32px; }
 .contact-entries article { padding-block: 24px; border-top: 1px solid var(--line); }
 .contact-entries h2 { font-size: 27px; margin-bottom: 15px; }
 .contact-entries p { font-size: 16px; }

@@ -1,0 +1,14 @@
+{
+  "name": "memoria-artis-contact",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "build:dashboard": "node scripts/build-dashboard.mjs",
+    "test": "node --test"
+  },
+  "dependencies": { "nodemailer": "10.6.2" },
+  "devDependencies": { "wrangler": "4.169.1" }
+}

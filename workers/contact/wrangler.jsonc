@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "memoria-artis-contact",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://memoriaartis.ch,https://www.memoriaartis.ch,https://memoriaartis.github.io",
+    "CONTACT_EMAIL": "info@memoriaartis.ch",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGa5w5Kyh0OlhMmx"
+  },
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE_LIMITER",
+      "namespace_id": "194831",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ]
+}

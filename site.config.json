@@ -1,6 +1,8 @@
 {
   "origin": "",
-  "contactEmail": "",
+  "contactEmail": "info@memoriaartis.ch",
+  "contactEndpoint": "https://memoria-artis-contact.gregoire-fc9.workers.dev/contact",
+  "turnstileSiteKey": "0x4AAAAAAGa5w5Kyh0OlhMmx",
   "publisherName": "",
   "publisherAddress": "",
   "hostingName": "",

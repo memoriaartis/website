@@ -21,7 +21,7 @@ npm run build
 npm run check
 ```
 
-`npm run build` writes the site to `_site/`. `npm run check` verifies the generated French pages, internal links/assets at both the domain root and `/website/`, redirects, skip anchors, one H1 per page, editorial copy, three activities, two stages, five method steps, diagram content, photo slots and contact labels. It currently expects the unconfigured contact preview.
+`npm run build` writes the site to `_site/`. `npm run check` verifies the generated French pages, internal links/assets at both the domain root and `/website/`, redirects, skip anchors, one H1 per page, editorial copy, three activities, two stages, five method steps, diagram content, photo slots and the configured contact mode. `npm run test:contact` tests delivery validation and client failure/success handling without sending email.
 
 ## Change words
 
@@ -63,11 +63,13 @@ This remains a non-indexable preview with the current contact/legal notices. It 
 
 ## Configure contact
 
-There is currently no delivery service or confirmed recipient. The preview form cannot submit and cannot show delivery success. It provides labels, local subject preselection (`sujet=savoir-faire`, `partenariat`, `soutien`) and inline validation for review. Entering text sends nothing to any service.
+The approved address is `info@memoriaartis.ch`. With only `contactEmail` configured, the contact page shows a working email link. It loads no form delivery script or Turnstile. With no contact address configured, the review form remains disabled and cannot show delivery success.
 
-For the simplest launch, put the **approved public email address** in `site.config.json` as `contactEmail`. Rebuilding replaces the entire form and its helper/privacy copy with a visible email link. No backend or credentials are needed for that email-only release. The address is public; never place secrets in configuration.
+The full form uses the separate Cloudflare Worker in [`workers/contact/`](workers/contact/README.md), with Infomaniak SMTP for delivery. The static site stays on GitHub Pages; DNS and the mailbox stay at Infomaniak. Once the Worker is deployed, its secrets are configured and delivery is tested, set the public `contactEndpoint` and `turnstileSiteKey` together in `site.config.json` and rebuild. `CONTACT_ENDPOINT` and `TURNSTILE_SITE_KEY` can override those public settings for a separate review build.
 
-A future working form requires a separate secure endpoint with server-side validation, request size limits, rate limiting, a honeypot, verified sender, Reply-To sanitisation and server-only secrets. Replace the preview form only after implementing that endpoint. Preserve entered text on failure and announce success only when the delivery provider accepts the message. The UI strings for those states are already in `ui.json`. A disabled preview is never a substitute for a working production contact method.
+The Worker validates fields and request sizes, checks the honeypot and Turnstile server-side, and rate-limits requests. It sends only from/to the approved mailbox and uses the visitor's validated address as Reply-To. Failures preserve entered text; success requires SMTP acceptance. The direct email link remains available beside the active form. The privacy page describes Cloudflare form processing only when the form is configured.
+
+**Credentials belong only in Cloudflare Worker secrets:** `SMTP_PASSWORD` and `TURNSTILE_SECRET_KEY`. Never put them in `site.config.json`, browser JavaScript, GitHub Pages, or the repository. Local `.dev.vars` and `.wrangler/` files are ignored. GitHub Actions uploads only `_site/`; Worker source and credentials are not part of that output.
 
 ## Before a public release
 

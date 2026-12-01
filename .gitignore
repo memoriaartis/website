@@ -3,4 +3,7 @@ _site/
 dist/
 .preview/
 *.log
+.wrangler/
+.dev.vars
+.dev.vars.*
 .DS_Store
