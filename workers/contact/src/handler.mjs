@@ -8,6 +8,22 @@ const MAX_BYTES = 32768;
 const emailValid = (value) => typeof value === "string" && value.length <= 254
   && /^[^\s@<>,;"\\]+@[^\s@<>,;"\\]+\.[^\s@<>,;"\\]+$/.test(value);
 
+function deliveryFailureCode(error) {
+  // Fixed categories only: never return the SMTP response, credentials,
+  // recipient, message, error text or stack to the browser.
+  const categories = {
+    EAUTH: "delivery_authentication", ENOAUTH: "delivery_authentication",
+    EDNS: "delivery_dns", ETIMEDOUT: "delivery_timeout",
+    ECONNECTION: "delivery_connection", ESOCKET: "delivery_connection",
+    ETLS: "delivery_tls", EREQUIRETLS: "delivery_tls",
+    EENVELOPE: "delivery_rejected", EMESSAGE: "delivery_rejected",
+    ECONFIG: "delivery_configuration",
+  };
+  if (typeof error?.code === "string" && Object.hasOwn(categories, error.code)) return categories[error.code];
+  if (["TypeError", "ReferenceError", "NotSupportedError"].includes(error?.name)) return "delivery_runtime";
+  return "delivery_failed";
+}
+
 async function readBody(request) {
   if (Number(request.headers.get("Content-Length")) > MAX_BYTES) throw new RangeError();
   const reader = request.body?.getReader();
@@ -103,8 +119,8 @@ export async function handleContact(request, env, { sendMail, fetch: fetcher = f
       disableUrlAccess: true,
     });
     if (!result.accepted?.some(address => String(address).toLowerCase() === env.CONTACT_EMAIL.toLowerCase())) {
-      return respond(502, "delivery_failed");
+      return respond(502, "delivery_rejected");
     }
-  } catch { return respond(502, "delivery_failed"); }
+  } catch (error) { return respond(502, deliveryFailureCode(error)); }
   return respond(200, "sent");
 }

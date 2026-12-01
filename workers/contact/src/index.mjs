@@ -1,25 +1,15 @@
 import nodemailer from "nodemailer";
+import { connect } from "cloudflare:sockets";
 import { handleContact } from "./handler.mjs";
+import { smtpOptions } from "./smtp-options.mjs";
 
 export default {
   fetch(request, env) {
     return handleContact(request, env, {
       sendMail: async (message) => {
-        const transport = nodemailer.createTransport({
-          host: "mail.infomaniak.com",
-          port: 587,
-          secure: false,
-          requireTLS: true,
-          auth: { user: env.CONTACT_EMAIL, pass: env.SMTP_PASSWORD },
-          tls: { servername: "mail.infomaniak.com", minVersion: "TLSv1.2" },
-          connectionTimeout: 10000,
-          greetingTimeout: 10000,
-          socketTimeout: 15000,
-          disableFileAccess: true,
-          disableUrlAccess: true,
-          logger: false,
-          debug: false,
-        });
+        const transport = nodemailer.createTransport(smtpOptions({
+          email: env.CONTACT_EMAIL, password: env.SMTP_PASSWORD, connect,
+        }));
         try { return await transport.sendMail(message); }
         finally { transport.close(); }
       },

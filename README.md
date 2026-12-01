@@ -67,6 +67,10 @@ The approved address is `info@memoriaartis.ch`. With only `contactEmail` configu
 
 The full form uses the separate Cloudflare Worker in [`workers/contact/`](workers/contact/README.md), with Infomaniak SMTP for delivery. The static site stays on GitHub Pages; DNS and the mailbox stay at Infomaniak. Once the Worker is deployed, its secrets are configured and delivery is tested, set the public `contactEndpoint` and `turnstileSiteKey` together in `site.config.json` and rebuild. `CONTACT_ENDPOINT` and `TURNSTILE_SITE_KEY` can override those public settings for a separate review build.
 
+The form is now enabled, and the owner confirmed receipt at `info@memoriaartis.ch` on 1 December 2026. Delivery uses native Cloudflare TLS sockets to Infomaniak on port 465. The confidentiality notice describes the current hosting, form protection, mail handling and data request process. Worker deployment remains separate from GitHub Pages; see the handler README for dashboard updates.
+
+Before running `npm run test:contact` locally, install the handler dependencies with `npm ci --prefix workers/contact`. GitHub Actions installs both dependency sets, checks the generated site, runs the contact tests and builds the Worker without deploying it.
+
 The Worker validates fields and request sizes, checks the honeypot and Turnstile server-side, and rate-limits requests. It sends only from/to the approved mailbox and uses the visitor's validated address as Reply-To. Failures preserve entered text; success requires SMTP acceptance. The direct email link remains available beside the active form. The privacy page describes Cloudflare form processing only when the form is configured.
 
 **Credentials belong only in Cloudflare Worker secrets:** `SMTP_PASSWORD` and `TURNSTILE_SECRET_KEY`. Never put them in `site.config.json`, browser JavaScript, GitHub Pages, or the repository. Local `.dev.vars` and `.wrangler/` files are ignored. GitHub Actions uploads only `_site/`; Worker source and credentials are not part of that output.

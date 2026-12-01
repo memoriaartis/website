@@ -1,6 +1,14 @@
 # Memoria Artis contact handler
 
-This is a separate Cloudflare Worker. The website remains on GitHub Pages; domain DNS and the mailbox remain at Infomaniak. The Worker submits messages through `mail.infomaniak.com:587` with mandatory STARTTLS and certificate validation. It does not use Cloudflare Email Routing or Email Sending, so no mail or nameserver DNS changes are needed.
+This is a separate Cloudflare Worker. The website remains on GitHub Pages; domain DNS and the mailbox remain at Infomaniak. The Worker submits messages through `mail.infomaniak.com:465` with implicit TLS and certificate validation. It does not use Cloudflare Email Routing or Email Sending, so no mail or nameserver DNS changes are needed.
+
+The transport uses `cloudflare:sockets` to open a native TLS connection to the mail hostname, then gives Nodemailer an encrypted stream for SMTP. This bypasses Node DNS and STARTTLS compatibility problems without replacing the hostname with an IP or weakening certificate validation. Delivery errors expose only fixed diagnostic categories such as `delivery_authentication`, `delivery_connection` or `delivery_tls`; raw errors, SMTP responses, credentials and submitted content are never returned or logged.
+
+## Current installation
+
+The public website uses `https://memoria-artis-contact.gregoire-fc9.workers.dev/contact`. The dashboard bundle is deployed manually, and the owner confirmed receipt of a form message at `info@memoriaartis.ch` on 1 December 2026. The Turnstile secret and dedicated mailbox password remain in Cloudflare secrets.
+
+GitHub Actions builds and checks the static site, runs the contact tests and validates the Worker bundle. It publishes only `_site/`; pushing Worker source to GitHub does not deploy it to Cloudflare. For future Worker changes, generate and deploy a fresh dashboard bundle or use an account login with permission to deploy Worker scripts.
 
 ## Deployment
 
@@ -26,4 +34,4 @@ Only `POST /contact` from an allowed browser origin is accepted. A 32 KiB stream
 
 The unauthenticated local tests mock the mail transport and Turnstile; they send no messages. The dry run validates the actual Nodemailer/Worker bundle, but real SMTP delivery and Turnstile still require an authenticated deployment and an inbox check.
 
-References: [Infomaniak SMTP and application passwords](https://www.infomaniak.com/en/support/faq/2427/sync-your-emails-across-all-your-devices), [Nodemailer supported runtimes](https://github.com/nodemailer/nodemailer#supported-runtimes), [Cloudflare TLS support](https://developers.cloudflare.com/workers/runtime-apis/nodejs/tls/), [Turnstile server validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/), [Workers rate-limit scope](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
+References: [Infomaniak SMTP and application passwords](https://www.infomaniak.com/en/support/faq/2427/sync-your-emails-across-all-your-devices), [Nodemailer supported runtimes](https://github.com/nodemailer/nodemailer#supported-runtimes), [Cloudflare native TCP and TLS sockets](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/), [Turnstile server validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/), [Workers rate-limit scope](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).

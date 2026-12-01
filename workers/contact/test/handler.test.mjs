@@ -114,12 +114,30 @@ test("Turnstile outages never send mail", async () => {
 
 test("SMTP rejection and errors never produce success or expose credentials", async () => {
   for (const options of [
-    { delivery: { accepted: [], rejected: ["info@memoriaartis.ch"] } },
+    { delivery: { accepted: [], rejected: ["info@memoriaartis.ch"] }, expectedCode: "delivery_rejected" },
     { dependencies: { sendMail: async () => { throw new Error("secret transport details"); } } },
   ]) {
     const { run } = fixture(options);
     const response = await run();
     assert.equal(response.status, 502);
-    assert.deepEqual(await response.json(), { ok: false, code: "delivery_failed" });
+    assert.deepEqual(await response.json(), { ok: false, code: options.expectedCode ?? "delivery_failed" });
+  }
+});
+
+test("mail diagnostics distinguish authentication, networking and TLS without exposing error details", async () => {
+  for (const [code, expectedCode] of [
+    ["EAUTH", "delivery_authentication"], ["EDNS", "delivery_dns"],
+    ["ESOCKET", "delivery_connection"], ["ETIMEDOUT", "delivery_timeout"],
+    ["ETLS", "delivery_tls"], ["EENVELOPE", "delivery_rejected"],
+    ["ECONFIG", "delivery_configuration"], ["untrusted-private-value", "delivery_failed"],
+  ]) {
+    const { run } = fixture({ dependencies: { sendMail: async () => {
+      throw Object.assign(new Error("private password and message"), {
+        code, response: "private SMTP response", command: "private command",
+      });
+    } } });
+    const response = await run();
+    assert.equal(response.status, 502);
+    assert.deepEqual(await response.json(), { ok: false, code: expectedCode });
   }
 });

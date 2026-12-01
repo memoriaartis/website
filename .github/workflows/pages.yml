@@ -26,9 +26,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            workers/contact/package-lock.json
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Install contact Worker dependencies
+        run: npm ci
+        working-directory: workers/contact
 
       - name: Build site
         run: npm run build
@@ -38,6 +45,10 @@ jobs:
 
       - name: Test contact validation and delivery states
         run: npm run test:contact
+
+      - name: Check contact Worker bundle
+        run: npm run build
+        working-directory: workers/contact
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

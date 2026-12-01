@@ -3,8 +3,8 @@ layout: layouts/base.njk
 ---
 <div class='page-intro'><h1>{{ ui.nav[nav] }}</h1></div>
 <div class='legal-content'>
-  {% if not site.production %}
-  <p class='notice'>{% if nav == "legal" %}{{ ui.legalPreview }}{% else %}{{ ui.privacyPreview }}{% endif %}</p>
+  {% if not site.production and nav == "legal" %}
+  <p class='notice'>{{ ui.legalPreview }}</p>
   {% endif %}
   {% if nav == "legal" and site.config.publisherName %}
   <h2>{{ ui.publisherLabel }}</h2>
@@ -13,7 +13,7 @@ layout: layouts/base.njk
   <p>{{ site.config.hostingName }}<br>{{ site.config.hostingContact }}</p>
   {% endif %}
   {{ content | safe }}
-  {% if site.config.contactEmail %}
+  {% if site.config.contactEmail and nav != "privacy" %}
   <p><a href='mailto:{{ site.config.contactEmail }}'>{{ site.config.contactEmail }}</a></p>
   {% endif %}
 </div>
