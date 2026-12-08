@@ -14,7 +14,7 @@ layout: layouts/base.njk
   {{ heroImage | photo | safe }}
 </section>
 
-<section class='section statement'>
+<section id='fonds' class='section statement'>
   <h2>{{ statementHeading }}</h2>
   <div class='statement-copy'>
     {{ statement | md | safe }}
@@ -22,27 +22,17 @@ layout: layouts/base.njk
   </div>
 </section>
 
-<section class='section photo-story image-first {% if not (encounterImage | hasPhoto) %}without-image{% endif %}'>
-  <div class='story-copy'>{{ encounter | md | safe }}</div>
-  {{ encounterImage | photo | safe }}
-</section>
-
-<section class='section'>
-  <h2>{{ activities.heading }}</h2>
-  <div class='columns activities'>
-    {% for item in activities.items %}
-    <article><h3>{{ item.title }}</h3>{{ item.text | md | safe }}</article>
-    {% endfor %}
+<section id='decouvrir-les-metiers' class='section photo-story public-project {% if not (publicWork.image | hasPhoto) %}without-image{% endif %}' aria-labelledby='public-heading'>
+  <div class='story-copy public-copy'>
+    <p class='eyebrow project-status'>{{ publicWork.status }}</p>
+    <h2 id='public-heading'>{{ publicWork.heading }}</h2>
+    <div class='columns public-formats'>
+      {% for item in publicWork.items %}
+      <article><h3>{{ item.title }}</h3>{{ item.text | md | safe }}</article>
+      {% endfor %}
+    </div>
   </div>
-</section>
-
-<section class='section'>
-  <h2>{{ offers.heading }}</h2>
-  <div class='columns two-columns development'>
-    {% for item in offers.items %}
-    <article><h3>{{ item.title }}</h3>{{ item.text | md | safe }}</article>
-    {% endfor %}
-  </div>
+  {{ publicWork.image | photo | safe }}
 </section>
 
 <section class='invitation '>

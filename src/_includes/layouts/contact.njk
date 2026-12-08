@@ -7,11 +7,6 @@ layout: layouts/base.njk
   <p class='intro'>{{ intro }}</p>
 </div>
 <div class='contact-layout'>
-  <div class='contact-entries'>
-    {% for entry in entries %}
-    <article><h2>{{ entry.title }}</h2>{{ entry.text | md | safe }}</article>
-    {% endfor %}
-  </div>
   <div>
     {% if not site.config.contactEmail or site.config.contactFormEnabled %}
     {% if not site.config.contactFormEnabled %}

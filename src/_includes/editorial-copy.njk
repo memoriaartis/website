@@ -1,0 +1,8 @@
+{% macro editorial(value, cta) %}
+  {% set parts = (value | md).split('</h2>') %}
+  {{ parts[0] | safe }}</h2>
+  <div class='editorial-body'>
+    {{ parts.slice(1).join('</h2>') | safe }}
+    {% if cta %}<a class='button primary' href='{{ cta.href }}'>{{ cta.label }}</a>{% endif %}
+  </div>
+{% endmacro %}

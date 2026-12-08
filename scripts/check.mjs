@@ -10,7 +10,6 @@ const siteDir = process.env.SITE_DIR
 
 const routes = JSON.parse(fs.readFileSync(path.join(rootDir, "src/_data/routes.json"), "utf8"));
 const images = JSON.parse(fs.readFileSync(path.join(rootDir, "src/_data/images.json"), "utf8"));
-const example = JSON.parse(fs.readFileSync(path.join(rootDir, "src/_data/example.json"), "utf8"));
 const config = JSON.parse(fs.readFileSync(path.join(rootDir, "site.config.json"), "utf8"));
 const contactEndpoint = process.env.CONTACT_ENDPOINT ?? config.contactEndpoint;
 
@@ -29,26 +28,19 @@ for (const entry of fs.readdirSync(siteDir, { recursive: true })) {
 const expectedCopy = {
   home: [
     "Préserver les savoir-faire artisanaux",
-    "Memoria Artis documente les savoir-faire artisanaux et industriels et en préserve la mémoire dans une base patrimoniale.",
-    "Une base de données patrimoniale",
-    "Comprendre ce qui guide le geste",
-    "Choisir le savoir-faire",
-    "Documenter",
-    "Archiver dans la base",
-    "Nos compétences",
-    "Filmer des visites d’ateliers",
-    "Documenter et archiver",
-    "Documenter les savoir-faire en entreprise",
-    "Structurer des ressources pour transmettre",
-    "Parlons-en",
+    "Memoria Artis préserve les savoir-faire artisanaux et industriels en les documentant pour qu’on puisse les comprendre et les transmettre.",
+    "Un fonds documentaire sur les savoir-faire",
+    "Des métiers à découvrir",
+    "En préparation",
+    "Un annuaire par savoir-faire et une carte",
+    "Des portraits et des visites filmées d’atelier",
+    "Proposer un savoir-faire à documenter",
   ],
   project: [
     "Une mémoire des savoir-faire",
-    "Les artisans et leurs ateliers",
-    "L’industrie",
-    "Les personnes qui transmettent et apprennent",
-    "Ce que contient la base patrimoniale",
-    "Comment les projets sont financés",
+    "En Suisse, les métiers se transmettent de génération en génération. Avec les personnes qui les exercent, Memoria Artis documente les gestes, les méthodes et les décisions qui font leur savoir-faire. Ces traces permettent à celles et ceux qui reprendront le métier de comprendre comment on travaille aujourd’hui, et pourquoi.",
+    "Comment nous organisons les documents",
+    "Financer la documentation",
     "Contacter Memoria Artis",
   ],
   approach: [
@@ -61,11 +53,7 @@ const expectedCopy = {
     "Proposer un savoir-faire à documenter",
   ],
   contact: [
-    "Partons de votre proposition",
-    "Artisans et ateliers",
-    "Industrie",
-    "Écoles, institutions et partenaires",
-    "Soutenir l’association",
+    "Contactez-nous",
   ],
 };
 
@@ -128,10 +116,18 @@ for (const [id, permalink] of Object.entries(routes)) {
     }
     if (/^[a-z]+:/i.test(url) || url.startsWith("//")) continue;
     for (const mount of ["", "/website"]) {
+      const targetFile = resolveLocal(permalink, url, mount);
       assert(
-        fs.existsSync(resolveLocal(permalink, url, mount)),
+        fs.existsSync(targetFile),
         `Broken local URL: ${url} from ${permalink} (mount ${mount || "/"})`,
       );
+      const fragment = new URL(url, `https://preview.invalid${mount}${permalink}`).hash;
+      if (fragment && targetFile.endsWith(".html")) {
+        const targetHtml = fs.readFileSync(targetFile, "utf8");
+        const anchor = decodeURIComponent(fragment.slice(1));
+        assert(targetHtml.includes(`id='${anchor}'`) || targetHtml.includes(`id="${anchor}"`),
+          `Missing target anchor: ${url} from ${permalink}`);
+      }
     }
   }
 
@@ -146,16 +142,12 @@ for (const [id, permalink] of Object.entries(routes)) {
 }
 
 const homeHtml = fs.readFileSync(path.join(siteDir, "fr/index.html"), "utf8");
-assert((homeHtml.match(/<article>/g) || []).length === 7, "Home must have three activities and four competencies.");
+assert((homeHtml.match(/<article>/g) || []).length === 2, "Home must have two public formats in preparation.");
 
 const approach = fs.readFileSync(path.join(siteDir, "fr/notre-demarche/index.html"), "utf8");
-const method = approach.match(/<ol class='steps'>([\s\S]*?)<\/ol>/)?.[1] || "";
+const method = approach.match(/<ol class='steps'[^>]*>([\s\S]*?)<\/ol>/)?.[1] || "";
 assert((method.match(/<li>/g) || []).length === 5, "Approach must have five method steps.");
-assert(approach.includes("class='knowledge-example'"), "Illustrative explanation must have a linked information diagram.");
-assert(approach.includes(example.label), "Example must be clearly labelled as illustrative.");
-for (const node of example.nodes) {
-  assert(approach.includes(node.text), "Example source/relationship missing.");
-}
+assert(!approach.includes("class='knowledge-example'"), "The fictional example must remain removed.");
 
 let planned = 0;
 for (const [name, slot] of Object.entries(images)) {

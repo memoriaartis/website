@@ -2,54 +2,38 @@
 layout: layouts/home.njk
 permalink: /fr/
 nav: home
-title: "Memoria Artis | Préserver les savoir-faire artisanaux"
-description: "Memoria Artis documente et archive les savoir-faire artisanaux dans une base patrimoniale. Sa démarche s’adresse aussi à l’industrie."
+title: "Memoria Artis | Préserver les savoir-faire artisanaux et industriels"
+description: "Memoria Artis préserve les savoir-faire artisanaux et industriels en les documentant pour qu’on puisse les comprendre et les transmettre."
 eyebrow: "Association suisse"
 heading: "Préserver les savoir-faire"
-intro: "Memoria Artis documente les savoir-faire artisanaux et industriels et en préserve la mémoire dans une base patrimoniale."
+intro: "Memoria Artis préserve les savoir-faire artisanaux et industriels en les documentant pour qu’on puisse les comprendre et les transmettre."
 primaryCta:
-  label: "Découvrir le projet"
-  href: "/fr/le-projet/"
+  label: "Ce que nous construisons"
+  href: "#fonds"
 secondaryCta:
   label: "Notre démarche"
   href: "/fr/notre-demarche/"
 heroImage: hero
-encounterImage: homeEncounter
-encounter: |
-  ## Comprendre ce qui guide le geste
-
-  Quand une matière résiste ou qu’un geste doit être ajusté, l’expérience aide à reconnaître ce qui se passe et à décider quoi faire. Memoria Artis recueille ces explications auprès des personnes de métier, dans les ateliers comme dans les manufactures.
-activities:
-  heading: "Du terrain à l’archive"
-  items:
-    - title: "Choisir le savoir-faire"
-      text: "Définir avec les personnes de métier la pratique à documenter et les connaissances à conserver."
-    - title: "Documenter"
-      text: "Recueillir les gestes, les méthodes et les explications par la vidéo, la photographie, le son, l’entretien ou la description, selon le projet."
-    - title: "Archiver dans la base"
-      text: "Classer les documents par savoir-faire, les relier aux étapes qu’ils éclairent et conserver leurs sources."
-statementHeading: "Une base de données patrimoniale"
+statementHeading: "Un fonds documentaire sur les savoir-faire"
 statement: |
-  Pour chaque savoir-faire documenté, la base réunit les sources et les explications qui permettent de comprendre la pratique. On y conserve, par exemple, la vidéo d’un réglage avec l’étape où il intervient, les signes qui indiquent qu’il faut l’ajuster et les raisons du choix de la personne de métier.
+  Avec les personnes de métier, nous documentons ce qu’elles font, ce qu’elles observent et pourquoi elles ajustent leurs gestes. Nous conservons les images et leurs explications ensemble pour qu’on puisse les retrouver et les comprendre plus tard.
 statementLink:
-  label: "Découvrir ce que contient la base"
+  label: "Comment nous organisons les documents"
   href: "/fr/le-projet/#base-patrimoniale"
-offers:
-  heading: "Nos compétences"
+publicWork:
+  heading: "Des métiers à découvrir"
+  status: "En préparation"
+  image: project
   items:
-    - title: "Filmer des visites d’ateliers"
-      text: "Montrer le métier et le travail de l’artisan, lui donner de la visibilité et repérer avec lui les savoir-faire à documenter."
-    - title: "Documenter et archiver"
-      text: "Recueillir les gestes, les méthodes, les réglages et les explications des savoir-faire artisanaux et industriels, puis les organiser dans la base patrimoniale."
-    - title: "Documenter les savoir-faire en entreprise"
-      text: "Adapter la démarche aux besoins internes d’une entreprise pour préserver les connaissances de ses équipes et préparer leur transmission."
-    - title: "Structurer des ressources pour transmettre"
-      text: "Organiser les connaissances dans la base patrimoniale afin que les écoles, les musées et les institutions puissent s’appuyer sur des ressources structurées pour faire comprendre un métier."
+    - title: "Un annuaire par savoir-faire et une carte"
+      text: "Pour trouver des praticiens par savoir-faire et situer leurs ateliers."
+    - title: "Des portraits et des visites filmées d’atelier"
+      text: "Pour rencontrer les personnes, découvrir les lieux et voir le travail."
 invitation:
   heading: "Un savoir-faire à documenter ?"
-  text: "Que vous exerciez un métier, représentiez un atelier ou une entreprise, ou souhaitiez contribuer au projet, parlons de votre proposition."
+  text: "Présentez-nous votre pratique, votre atelier ou le soutien que vous souhaitez apporter."
   cta:
-    label: "Parlons-en"
-    href: "/fr/contact/"
+    label: "Proposer un savoir-faire à documenter"
+    href: "/fr/contact/?sujet=savoir-faire"
 ---
 

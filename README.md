@@ -21,13 +21,13 @@ npm run build
 npm run check
 ```
 
-`npm run build` writes the site to `_site/`. `npm run check` verifies the generated French pages, internal links/assets at both the domain root and `/website/`, redirects, skip anchors, one H1 per page, editorial copy, three activities, two stages, five method steps, diagram content, photo slots and the configured contact mode. `npm run test:contact` tests delivery validation and client failure/success handling without sending email.
+`npm run build` writes the site to `_site/`. `npm run check` verifies the generated French pages, internal links/assets at both the domain root and `/website/`, redirects, anchors within and between pages, one H1 per page, editorial copy, two public formats in preparation, five compact method steps, photo slots and the configured contact mode. `npm run test:contact` tests delivery validation and client failure/success handling without sending email.
 
 ## Change words
 
 1. Edit the Markdown pages in `src/fr/` (`index.md`, `le-projet.md`, `notre-demarche.md`, `contact.md`, …).
-2. Page copy uses standard Markdown and YAML front matter. Keep the existing front-matter keys (`heading`, `intro`, `activities`, CTAs, image slot ids, …) so the layouts keep working.
-3. Shared navigation, footer and form wording live in `src/_data/ui.json`. The illustrative diagram is in `src/_data/example.json`.
+2. Page copy uses standard Markdown and YAML front matter. Keep the existing front-matter keys (`heading`, `intro`, `publicWork`, CTAs, image slot ids, …) so the layouts keep working.
+3. Shared navigation, footer and form wording live in `src/_data/ui.json`.
 4. Run `npm run build` (or keep `npm run dev` running). Do not edit generated HTML in `_site/` directly.
 
 Layouts live in `src/_includes/layouts/`. `src/assets/site.css` controls appearance; `src/assets/site.js` controls the menu, preview validation and subject preselection. Content remains readable and navigation remains available without JavaScript.
@@ -93,14 +93,14 @@ Pushing to `main` runs `.github/workflows/pages.yml`: install with npm, build th
 
 ## Add a language later
 
-Duplicate the `src/fr/` pages under another locale folder with translated slugs and front matter. Add matching UI/image/example data files, then link equivalent pages with a language switcher and language-alternate metadata only after all translations exist. French remains the default `/` destination.
+Duplicate the `src/fr/` pages under another locale folder with translated slugs and front matter. Add matching UI/image data files, then link equivalent pages with a language switcher and language-alternate metadata only after all translations exist. French remains the default `/` destination.
 
 ## Repository layout
 
 ```text
 src/fr/                  Page content (Markdown + YAML front matter)
 src/_includes/layouts/   Page layouts
-src/_data/               UI strings, routes, images, example diagram
+src/_data/               UI strings, routes, images
 src/assets/              CSS, JS and future photographs
 scripts/check.mjs        Post-build verification
 site.config.json         Launch configuration (email, origin, publisher)

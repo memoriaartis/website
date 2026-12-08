@@ -3,40 +3,32 @@ layout: layouts/approach.njk
 permalink: /fr/notre-demarche/
 nav: approach
 title: "La démarche | Memoria Artis"
-description: "Du recueil des gestes à leur archivage, découvrez comment Memoria Artis constitue sa base de données patrimoniale."
+description: "Comment Memoria Artis documente les gestes et les décisions, relie les explications aux sources et conserve les documents pour préparer la transmission."
 eyebrow: "La démarche"
 heading: "De la documentation à l’archivage"
-intro: "Nous documentons les pratiques avec les personnes de métier, puis relions leurs gestes et leurs explications aux sources conservées dans la base patrimoniale."
+intro: "En atelier, nous documentons les gestes et les réglages, ce que la personne observe et pourquoi elle ajuste sa méthode. Nous relions ces explications aux passages filmés, aux entretiens et aux notes que nous conservons."
 introImage: approach
 methodImage: approachInterview
 method:
   heading: "Les étapes d’un projet de documentation"
   steps:
     - title: "Choisir le savoir-faire"
-      text: "Choisir avec les personnes de métier la pratique à documenter en fonction des connaissances qu’elles souhaitent préserver."
+      text: "Nous choisissons avec les personnes de métier une pratique et les connaissances qu’elles souhaitent préserver."
     - title: "Préparer la documentation"
-      text: "Définir ensemble le périmètre du travail et convenir des conditions de propriété, de conservation et de partage. Repérer les étapes, les outils, les matières et les connaissances préalables à décrire."
+      text: "Nous délimitons la pratique à documenter : étapes, outils, matières et connaissances nécessaires."
     - title: "Recueillir les gestes et les explications"
-      text: "Choisir les moyens adaptés au projet parmi la vidéo, la photographie, le son, l’entretien et la description. Recueillir les gestes, les réglages et les méthodes, ainsi que les observations et les décisions qui les expliquent."
+      text: "Nous filmons, photographions ou enregistrons le travail selon le projet. Nous revenons avec la personne sur les moments importants : qu’a-t-elle observé ? Pourquoi ce réglage ? Que corrige-t-elle ?"
     - title: "Organiser les connaissances"
-      text: "Décrire la pratique dans la base et relier chaque document à l’étape, au geste ou à la décision qu’il éclaire."
+      text: "Nous décrivons la pratique dans une base de données. Nous relions chaque étape, geste ou décision au passage filmé ou à l’explication qui l’éclaire."
     - title: "Conserver et préparer la consultation"
-      text: "Archiver les documents avec leur provenance et leur contexte. Enregistrer pour chaque source les droits et les conditions d’accès, de diffusion et de réutilisation convenus avec les personnes concernées."
-exampleIntro: |
-  ## Relier les éléments d’une pratique
-
-  Un réglage prend son sens lorsqu’on sait à quelle étape il intervient, ce que la personne a observé et ce qu’elle cherche à obtenir. L’exemple ci-dessous montre comment ces informations sont reliées aux sources dans la base patrimoniale.
+      text: "Nous classons les enregistrements et les notes pour pouvoir les retrouver et préparer leur consultation."
 sourcesImage: approachDetail
 sources: |
-  ## Garder le lien avec les sources et le contexte
+  ## Garder les sources et leurs autorisations
 
-  Les documents sont organisés avec les informations qui permettent de retrouver leur origine et leur contexte. Les variantes, les difficultés et les corrections peuvent éclairer une pratique. Les informations manquantes ne sont pas complétées par supposition.
+  Nous indiquons qui a produit chaque document, où et quand. Les variantes, les difficultés et les corrections peuvent éclairer une pratique. Nous signalons les informations manquantes.
 
-  Les droits et les conditions convenus avec les personnes concernées accompagnent chaque source dans la base. Ils encadrent sa conservation, sa consultation, sa diffusion et sa réutilisation.
-closing: |
-  ## Une archive faite pour durer
-
-  La base s’enrichit au fil des projets. Le travail de conservation et de classement prépare une consultation par savoir-faire, pour retrouver les documents et les explications utiles à la transmission.
+  Nous convenons avec les personnes concernées de la conservation, de la consultation, de la publication et de la réutilisation des documents. Ces autorisations accompagnent les sources.
 closingCta:
   label: "Proposer un savoir-faire à documenter"
   href: "/fr/contact/?sujet=savoir-faire"
