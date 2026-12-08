@@ -8,9 +8,7 @@ layout: layouts/base.njk
   {% endif %}
   {% if nav == "legal" and site.config.publisherName %}
   <h2>{{ ui.publisherLabel }}</h2>
-  <p>{{ ui.name }}<br>{{ site.config.publisherName }}<br>{{ site.config.publisherAddress }}</p>
-  <h2>{{ ui.hostingLabel }}</h2>
-  <p>{{ site.config.hostingName }}<br>{{ site.config.hostingContact }}</p>
+  <p>{{ site.config.publisherName }}{% if site.config.publisherAddress %}<br>{{ site.config.publisherAddress }}{% elif site.config.publisherLocality %}<br>{{ site.config.publisherLocality }}{% endif %}</p>
   {% endif %}
   {{ content | safe }}
   {% if site.config.contactEmail %}

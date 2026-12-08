@@ -3,51 +3,89 @@ layout: layouts/legal.njk
 permalink: /fr/confidentialite/
 nav: privacy
 title: "Confidentialité | Memoria Artis"
-description: "Utilisation des données du site et du formulaire de contact : hébergement, messagerie, protection contre les envois automatisés et vos droits."
+description: "Données du site et du formulaire : finalités, destinataires, protection et vos droits."
 ---
 
-L’association Memoria Artis utilise les données décrites ci-dessous pour faire fonctionner ce site, traiter vos demandes et vous répondre. Pour toute question sur vos données, vous pouvez [nous écrire par e-mail](#adresse-email).
-
-Dernière mise à jour : 1er décembre 2026.
-
-## La consultation du site
-
-Le site est hébergé par GitHub Pages. Lors d’une visite, GitHub enregistre l’adresse IP à des fins de sécurité, comme l’indique sa [documentation sur GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
-
-Nous n’utilisons pas d’outil de mesure d’audience ni de publicité sur ce site. Les polices de caractères sont chargées depuis le site.
-
-## Vos prises de contact
-
-Lorsque vous nous écrivez, nous recevons les informations que vous choisissez de communiquer. Elles servent à comprendre votre proposition, à traiter votre demande et à suivre nos échanges.
-
-{% if site.config.contactFormEnabled %}
-Le formulaire demande votre nom, votre adresse e-mail, le sujet et le contenu de votre message. Le nom de votre atelier, entreprise ou organisation est facultatif. Ces informations sont transmises à un service Cloudflare, puis envoyées par une connexion chiffrée à la messagerie de l’association, chez Infomaniak. Votre adresse e-mail nous permet de vous répondre directement.
-
-Le service du formulaire ne crée pas de base de données de messages et n’inscrit pas les textes saisis dans ses journaux applicatifs.
-
-Vous pouvez aussi nous écrire directement par e-mail, sans utiliser le formulaire.
+{% if not site.production %}
+**Brouillon — conservation et conditions de traitement chez les prestataires à confirmer avant publication.**
 {% endif %}
 
-Les messages reçus sont conservés dans la messagerie de l’association, hébergée en Suisse par Infomaniak. Leur conservation dépend du suivi nécessaire à votre demande et des éventuelles obligations légales applicables. Vous pouvez nous demander la suppression de vos échanges, sous réserve de ces obligations.
+## Responsable et contact
 
-{% if site.config.contactFormEnabled %}
-## La protection du formulaire
-
-Cloudflare Turnstile se charge à l’ouverture de la page de contact pour distinguer les visiteurs des programmes automatisés. Il traite des signaux techniques, notamment l’adresse IP, les caractéristiques du navigateur et de la connexion, ainsi que le site consulté. Cloudflare décrit ces traitements dans sa [notice de confidentialité Turnstile](https://developers.cloudflare.com/turnstile/reference/turnstile-privacy-addendum/).
-
-Le service de réception utilise aussi un identifiant calculé à partir de l’adresse IP et un compteur temporaire pour limiter les envois répétés. Les compteurs expirent après une minute ; ils ne contiennent pas le texte des messages.
+{% if site.config.publisherName %}
+Le responsable du traitement est {{ site.config.publisherName }}, {% if site.config.publisherAddress %}{{ site.config.publisherAddress }}{% else %}{{ site.config.publisherLocality }}{% endif %}.
+{% else %}
+{% if not site.production %}
+**À compléter avant publication : identité et adresse postale du responsable du traitement pour le site Memoria Artis.**
+{% endif %}
 {% endif %}
 
-## Les prestataires et les lieux de traitement
+Pour toute question ou demande concernant vos données, [écrivez-nous par e-mail](#adresse-email).
 
-- **GitHub** héberge le site et traite les données techniques liées à sa consultation. Voir la [politique de confidentialité de GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+## Consultation du site
+
+GitHub Pages héberge ce site. GitHub enregistre les adresses IP des visiteurs pour sa sécurité, selon sa [documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) et sa [politique de confidentialité](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+Le site ne comporte pas d’outil de mesure d’audience ni de publicité. Les polices sont servies localement.
+
+## Vos messages
+
+Nous utilisons vos messages pour comprendre votre proposition, traiter votre demande et vous répondre. Vous pouvez [nous contacter](/fr/contact/) par formulaire ou par e-mail.
+
 {% if site.config.contactFormEnabled %}
-- **Cloudflare** assure la vérification Turnstile et le traitement du formulaire avant l’envoi du message. Voir la [politique de confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/) et ses [conditions de traitement des données](https://www.cloudflare.com/cloudflare-customer-dpa/).
+Le formulaire exige votre nom, votre adresse e-mail, un sujet et un message. Le nom de votre atelier, entreprise ou organisation est facultatif.
+
+Les informations passent par un service Cloudflare Workers, puis sont envoyées par une connexion SMTP chiffrée à la boîte de contact de Memoria Artis chez Infomaniak. Votre adresse sert d’adresse de réponse. Le traitement est destiné aux personnes qui suivent les demandes pour Memoria Artis et aux prestataires qui assurent cet acheminement.
+
+Le programme du formulaire n’enregistre pas les messages dans une base de données et ne journalise pas leur contenu. Les messages reçus sont conservés dans la boîte de contact.
+
+{% if not site.production %}
+**À confirmer : personnes habilitées, durée de conservation, règles de suppression et sauvegardes de cette messagerie.**
 {% endif %}
-- **Infomaniak** héberge la messagerie en Suisse. Voir les [informations sur son service de messagerie](https://www.infomaniak.com/en/ksuite/service-mail/ecosystem) et sa [politique de confidentialité](https://www.infomaniak.com/fr/cgv/politique-de-confidentialite).
+{% else %}
+Les informations que vous communiquez par e-mail sont reçues dans la boîte de contact.
+{% if not site.production %}
+**À confirmer : personnes habilitées, durée de conservation, règles de suppression et sauvegardes.**
+{% endif %}
+{% endif %}
 
-GitHub{% if site.config.contactFormEnabled %} et Cloudflare exploitent{% else %} exploite{% endif %} une infrastructure internationale : certaines données peuvent être traitées hors de Suisse, notamment aux États-Unis. Leurs politiques précisent les lieux de traitement, les durées de conservation et les garanties applicables aux transferts. Ces prestataires indiquent notamment recourir au cadre de protection des données Suisse–États-Unis et, selon les transferts, à des clauses contractuelles types.
+{% if site.config.contactFormEnabled %}
+## Protection du formulaire
 
-## Vos droits et vos demandes
+Turnstile se charge à l’ouverture de la page de contact. Cloudflare traite notamment l’adresse IP, des caractéristiques du navigateur et de la connexion et l’origine du site, pour détecter les robots. Cloudflare utilise aussi ces signaux pour améliorer Turnstile, comme l’explique sa [notice spécifique](https://developers.cloudflare.com/turnstile/reference/turnstile-privacy-addendum/).
 
-Vous pouvez nous demander l’accès aux données qui vous concernent, leur rectification ou leur suppression dans les conditions prévues par la loi. Adressez votre demande [par e-mail](#adresse-email) en précisant les échanges concernés. Nous pouvons vous demander les informations nécessaires pour vérifier votre identité avant de vous communiquer des données.
+Le service de réception utilise l’adresse IP comme clé pour limiter les envois répétés sur une fenêtre de 60 secondes. Cette fenêtre ne fixe pas une durée de conservation des données par Cloudflare.
+{% endif %}
+
+## Stockage technique et prestataires
+
+Le code propre au site ne dépose pas de cookie et n’enregistre pas les saisies dans le stockage local du navigateur.
+
+{% if not site.production %}
+Les traitements et éventuels cookies des services de sécurité dépendent de leur configuration ; ils restent à vérifier sur le service déployé.
+{% endif %}
+
+{% if site.config.contactFormEnabled %}
+Les paramètres du dépôt désactivent les journaux d’observation du service de formulaire.
+{% endif %}
+{% if not site.production %}
+Les journaux techniques des prestataires, leurs durées de conservation et les réglages effectifs des comptes restent à confirmer.
+{% endif %}
+
+Consultez les politiques de [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), {% if site.config.contactFormEnabled %}de [Cloudflare](https://www.cloudflare.com/privacypolicy/) et {% endif %}d’[Infomaniak](https://www.infomaniak.com/fr/cgv/politique-de-confidentialite).
+
+Infomaniak indique que son [Service Mail est hébergé en Suisse](https://www.infomaniak.com/fr/ksuite/service-mail/ecosysteme).
+
+GitHub déclare participer au cadre de protection des données Suisse–États-Unis pour les transferts qu’il couvre.
+
+{% if site.config.contactFormEnabled %}
+Cloudflare indique dans sa politique générale un stockage principalement aux États-Unis et dans l’Espace économique européen, avec des traitements possibles dans d’autres pays. Il déclare participer au cadre de protection des données Suisse–États-Unis pour les transferts qu’il couvre.
+{% endif %}
+
+{% if not site.production %}
+**À confirmer avant publication : pays destinataires et garanties effectivement applicables aux services et aux comptes utilisés ici.** Les déclarations générales des prestataires ne remplacent pas cette vérification.
+{% endif %}
+
+## Vos droits
+
+Vous pouvez demander l’accès à vos données, leur rectification ou leur suppression, dans les conditions prévues par la loi. [Contactez-nous par e-mail](#adresse-email) en précisant les échanges concernés. Nous pouvons demander les informations nécessaires pour vérifier votre identité. Vous pouvez également vous adresser au [Préposé fédéral à la protection des données et à la transparence](https://www.edoeb.admin.ch/fr).
