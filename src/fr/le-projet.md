@@ -11,7 +11,7 @@ reasonImage: project
 reason: |
   ## Pourquoi archiver les savoir-faire
 
-  En Suisse, les métiers se transmettent de génération en génération. Avec les personnes qui les exercent, Memoria Artis documente les gestes, les méthodes et les décisions qui font leur savoir-faire. Ces traces permettent à celles et ceux qui reprendront le métier de comprendre comment on travaille aujourd’hui, et pourquoi.
+  Quand une machine est retirée du service ou qu’une personne expérimentée quitte l’atelier, une partie du savoir-faire peut se perdre. Le fonds documentaire conserve ce que l’expérience a appris aux professionnels, pour que d’autres puissent s’y référer et reprendre le relais.
 archive: |
   ## Comment nous organisons les documents
 

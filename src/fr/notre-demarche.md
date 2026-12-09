@@ -6,14 +6,14 @@ title: "La démarche | Memoria Artis"
 description: "Comment Memoria Artis documente les gestes et les décisions, relie les explications aux sources et conserve les documents pour préparer la transmission."
 eyebrow: "La démarche"
 heading: "De la documentation à l’archivage"
-intro: "En atelier, nous documentons les gestes et les réglages, ce que la personne observe et pourquoi elle ajuste sa méthode. Nous relions ces explications aux passages filmés, aux entretiens et aux notes que nous conservons."
+intro: "Avec les personnes de métier, nous choisissons ce qu’il faut garder, puis nous relions les explications aux images, aux entretiens et aux notes pour qu’on puisse les retrouver et les comprendre plus tard."
 introImage: approach
 methodImage: approachInterview
 method:
   heading: "Les étapes d’un projet de documentation"
   steps:
     - title: "Choisir le savoir-faire"
-      text: "Nous choisissons avec les personnes de métier une pratique et les connaissances qu’elles souhaitent préserver."
+      text: "Avec les personnes qui connaissent la pratique, nous choisissons ce qui mérite d’être conservé : une méthode propre à un atelier, des réglages mis au point au fil des années ou une façon de diagnostiquer un problème."
     - title: "Préparer la documentation"
       text: "Nous délimitons la pratique à documenter : étapes, outils, matières et connaissances nécessaires."
     - title: "Recueillir les gestes et les explications"
@@ -30,7 +30,7 @@ sources: |
 
   Nous convenons avec les personnes concernées de la conservation, de la consultation, de la publication et de la réutilisation des documents. Ces autorisations accompagnent les sources.
 closingCta:
-  label: "Proposer un savoir-faire à documenter"
+  label: "Nous signaler un savoir-faire"
   href: "/fr/contact/?sujet=savoir-faire"
 ---
 
