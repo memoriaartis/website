@@ -153,7 +153,7 @@ h3 { line-height: 1.25; font-size: var(--subheading-size); }
 .eyebrow { font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: .025em; line-height: 1.7; color: var(--accent); margin-bottom: 24px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--layout-gap); padding-block: 20px 40px; }
 .hero-copy { min-width: 0; }
-.hero h1 { max-width: 14ch; margin-bottom: var(--heading-space); font-size: clamp(54px, 6vw, 80px); }
+.hero h1 { max-width: 14ch; margin-bottom: var(--heading-space); font-size: clamp(54px, 6vw, 80px); letter-spacing: .01em; }
 .hero .intro { max-width: 42ch; }
 .hero .photo { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
 .hero .photo-frame { aspect-ratio: 6 / 5; }
